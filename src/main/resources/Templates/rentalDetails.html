@@ -1,0 +1,13 @@
+<!DOCTYPE html>
+<html xmlns:th="http://www.thymeleaf.org">
+<head>
+    <title>Rental Details</title>
+</head>
+<body>
+    <h1>Rental Details</h1>
+    <p><strong>Car:</strong> <span th:text="${car.make + ' ' + car.model}"></span></p>
+    <p><strong>User:</strong> <span th:text="${user.name}"></span></p>
+    <p><strong>Start Date:</strong> <span th:text="${rental.startDate}"></span></p>
+    <p><strong>End Date:</strong> <span th:text="${rental.endDate}"></span></p>
+</body>
+</html>

@@ -1,0 +1,67 @@
+<!DOCTYPE html>
+<html xmlns:th="http://www.thymeleaf.org">
+<head>
+    <meta charset="UTF-8">
+    <title>Rental List</title>
+    <style>
+        table {
+            width: 100%;
+            border-collapse: collapse;
+        }
+        th, td {
+            border: 1px solid #ddd;
+            padding: 8px;
+            text-align: left;
+        }
+        th {
+            background-color: #f2f2f2;
+        }
+        a {
+            margin-right: 10px;
+            color: #0066cc;
+            text-decoration: none;
+        }
+        a:hover {
+            text-decoration: underline;
+        }
+    </style>
+</head>
+<body>
+    <h1>Rental Records</h1>
+    
+    <div th:if="${rentals == null or rentals.empty}">
+        <p>No rentals found.</p>
+    </div>
+
+    <table th:if="${not #lists.isEmpty(rentals)}">
+        <thead>
+            <tr>
+                <th>ID</th>
+                <th>Car (Make/Model)</th>
+                <th>User</th>
+                <th>Start Date</th>
+                <th>End Date</th>
+                <th>Price</th>
+                <th>Actions</th>
+            </tr>
+        </thead>
+        <tbody>
+            <tr th:each="rental : ${rentals}">
+                <td th:text="${rental.id}"></td>
+                <td th:text="${rental.car.make + ' ' + rental.car.model}"></td>
+                <td th:text="${rental.user.name}"></td>
+                <td th:text="${#temporals.format(rental.startDate, 'yyyy-MM-dd')}"></td>
+                <td th:text="${#temporals.format(rental.endDate, 'yyyy-MM-dd')}"></td>
+                <td th:text="${rental.car.price}"></td>
+                <td>
+                    <a th:href="@{/rentals/{id}(id=${rental.id})}">View</a>
+                    <a th:href="@{/rentals/delete/{id}(id=${rental.id})}" onclick="return confirm('Are you sure?')">Delete</a>
+                </td>
+            </tr>
+        </tbody>
+    </table>
+    <div style="margin-top: 20px;">
+        <a th:href="@{/rentals/new}">Create New Rental</a>
+    </div>
+</body>
+</html>

@@ -1,0 +1,33 @@
+<!DOCTYPE html>
+<html xmlns:th="http://www.thymeleaf.org">
+<head>
+    <meta charset="UTF-8">
+    <title>Rent a Car</title>
+</head>
+<body>
+    <h1>Rent a Car</h1>
+    <form th:action="@{/rentals/save}" th:object="${rentalForm}" method="post">
+        <label>User:</label>
+        <select th:field="*{userId}">
+            <option value="">-- Select User --</option>
+            <option th:each="user : ${users}" 
+                    th:value="${user.id}" 
+                    th:text="${user.name}"></option>
+        </select>
+        <br/>
+        <label>Car:</label>
+        <select th:field="*{carId}">
+            <option value="">-- Select Car --</option>
+            <option th:each="car : ${cars}" 
+                    th:value="${car.id}" 
+                    th:text="${car.make + ' ' + car.model}"></option>
+        </select>
+        <br/>
+        <label>Start Date:</label>
+        <input type="date" th:field="*{startDate}" /><br/>
+        <label>End Date:</label>
+        <input type="date" th:field="*{endDate}" /><br/>
+        <button type="submit">Rent</button>
+    </form>
+</body>
+</html>
